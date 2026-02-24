@@ -1,0 +1,10 @@
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/SqlGenApplication.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/config/CorsConfig.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/controller/SqlGeneratorController.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/dto/RelationshipDto.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/dto/SchemaDto.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/dto/SqlGenerateRequest.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/dto/SqlGenerateResponse.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/dto/TableDto.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/service/OpenAiService.java
+/Users/priyankagulgari/Desktop/sql-query-generator/backend/src/main/java/com/example/sqlgen/util/SqlSafetyValidator.java
