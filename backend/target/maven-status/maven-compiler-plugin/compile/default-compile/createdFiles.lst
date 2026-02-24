@@ -1,7 +1,7 @@
 com/example/sqlgen/config/CorsConfig.class
 com/example/sqlgen/controller/SqlGeneratorController.class
-com/example/sqlgen/util/SqlSafetyValidator.class
 com/example/sqlgen/util/SqlSafetyValidator$Result.class
+com/example/sqlgen/util/SqlSafetyValidator.class
 com/example/sqlgen/dto/RelationshipDto.class
 com/example/sqlgen/controller/SqlGeneratorController$ErrorResponse.class
 com/example/sqlgen/SqlGenApplication.class
