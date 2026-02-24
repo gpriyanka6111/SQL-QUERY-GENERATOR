@@ -8,6 +8,8 @@ import com.example.sqlgen.dto.TableDto;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
@@ -20,6 +22,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class OpenAiService {
+
+    private static final Logger log = LoggerFactory.getLogger(OpenAiService.class);
 
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient = HttpClient.newHttpClient();
@@ -41,7 +45,7 @@ public class OpenAiService {
         // We ask for text output that is STRICT JSON.
         JsonNode payload = objectMapper.createObjectNode()
                 .put("model", "gpt-4.1-mini")
-                .put("max_output_tokens", 200)
+                .put("max_output_tokens", 1024)
                 .set("input", objectMapper.createArrayNode()
                         .add(objectMapper.createObjectNode()
                                 .put("role", "system")
@@ -78,18 +82,21 @@ public class OpenAiService {
         }
 
         if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
-            throw new IllegalStateException("OpenAI API error (" + resp.statusCode() + "): " + resp.body());
+            log.error("OpenAI API error ({}): {}", resp.statusCode(), resp.body());
+            throw new IllegalStateException("OpenAI API returned an error (HTTP " + resp.statusCode() + ").");
         }
 
         String modelText = extractOutputText(resp.body());
         if (modelText == null || modelText.isBlank()) {
-            throw new IllegalStateException("OpenAI returned empty output text. Raw: " + resp.body());
+            log.error("OpenAI returned empty output text. Raw response: {}", resp.body());
+            throw new IllegalStateException("OpenAI returned an empty response.");
         }
 
         try {
             return objectMapper.readValue(modelText, SqlGenerateResponse.class);
         } catch (JsonProcessingException e) {
-            throw new IllegalStateException("Model did not return valid JSON. Raw output: " + modelText, e);
+            log.error("Model did not return valid JSON. Raw output: {}", modelText, e);
+            throw new IllegalStateException("Model did not return valid JSON.", e);
         }
     }
 
@@ -119,7 +126,8 @@ public class OpenAiService {
             }
             return sb.toString().trim();
         } catch (Exception e) {
-            throw new IllegalStateException("Failed to parse OpenAI response JSON: " + rawJson, e);
+            log.error("Failed to parse OpenAI response JSON: {}", rawJson, e);
+            throw new IllegalStateException("Failed to parse OpenAI response.", e);
         }
     }
 

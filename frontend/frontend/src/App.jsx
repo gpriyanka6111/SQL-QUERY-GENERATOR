@@ -27,23 +27,13 @@ export default function App() {
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
 
-  const schemaObj = useMemo(() => {
+  const [schemaObj, schemaError] = useMemo(() => {
     try {
-      return JSON.parse(schemaText);
-    } catch {
-      return null;
+      return [JSON.parse(schemaText), ""];
+    } catch (e) {
+      return [null, e?.message || "Invalid JSON"];
     }
   }, [schemaText]);
-
-  const schemaError = useMemo(() => {
-    if (schemaObj) return "";
-    try {
-      JSON.parse(schemaText);
-      return "";
-    } catch (e) {
-      return e?.message || "Invalid JSON";
-    }
-  }, [schemaObj, schemaText]);
 
   useEffect(() => {
     // when new result arrives, default to SQL tab
